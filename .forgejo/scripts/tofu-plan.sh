@@ -66,7 +66,6 @@ for root in "${ROOTS[@]}"; do
     echo "| \`$root\` | $result |" >>"$OUT/summary.md"
 done
 
-# A root outside ROOTS has no plan, so a branch that touches it must not pass as "no changes"
 for lock in */.terraform.lock.hcl; do
     root="${lock%%/*}"
     [[ " ${ROOTS[*]} " == *" $root "* ]] && continue
