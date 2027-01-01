@@ -20,7 +20,9 @@ Le plan est publié en commentaire de la PR, et en artefact `tofu-plan`. Le stat
 `tofu/plan` décide de la suite :
 
 - **aucun changement** → `success`, fusion automatique ;
-- **changements** → `pending`, je relis le plan et je fusionne à la main.
+- **changements** → `pending`, je relis le plan et je fusionne à la main ;
+- **root modifié mais non planifié** (`openbao/`) → `pending` aussi : je lance son
+  plan en local avant de fusionner.
 
 La fusion est en `fast-forward-only` sur le commit planifié : ce qui arrive sur
 `main` est exactement ce qui a été planifié.
@@ -29,7 +31,8 @@ La fusion est en `fast-forward-only` sur le commit planifié : ce qui arrive sur
 
 Renovate fusionne lui-même les mises à jour mineures et les correctifs des
 providers, ainsi que la maintenance des lockfiles. Un `tofu/plan` en `pending`
-bloque cette fusion : une mise à jour qui change le plan attend une relecture.
+bloque cette fusion : une mise à jour qui change le plan, ou qui touche
+`openbao/` (provider vault), attend une relecture.
 
 ## Identité
 

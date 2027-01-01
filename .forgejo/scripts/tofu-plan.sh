@@ -66,5 +66,16 @@ for root in "${ROOTS[@]}"; do
     echo "| \`$root\` | $result |" >>"$OUT/summary.md"
 done
 
+# A root outside ROOTS has no plan, so a branch that touches it must not pass as "no changes"
+for lock in */.terraform.lock.hcl; do
+    root="${lock%%/*}"
+    [[ " ${ROOTS[*]} " == *" $root "* ]] && continue
+    touched="$(git diff --name-only origin/main...HEAD -- "$root")"
+    if [[ -n $touched ]]; then
+        changes=true
+        echo "| \`$root\` | Modifié, **non planifié en CI** : plan à faire en local |" >>"$OUT/summary.md"
+    fi
+done
+
 echo "$changes" >"$OUT/changes"
 cat "$OUT/summary.md"
