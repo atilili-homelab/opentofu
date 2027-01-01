@@ -13,7 +13,7 @@
     memory_max      = null      # Active le ballooning si défini
     disks = {
       root = { size = 10, storage = "local-ZFS" }   # mininode : pas de local-ZFS
-      data = { size = 50, interface = "scsi1", backup = false }
+      data = { size = 50, interface = "scsi1", backup = false, replicate = true }
     }
     gpu_passthrough = false
     iso_file_id     = null      # Si défini, installe depuis l'ISO au lieu du template

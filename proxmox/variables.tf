@@ -54,6 +54,7 @@ variable "vms" {
       storage   = optional(string, "local-ZFS")
       interface = optional(string, "scsi0")
       backup    = optional(bool, false)
+      replicate = optional(bool, true)
       speed = optional(object({
         iops_read            = optional(number)
         iops_read_burstable  = optional(number)
@@ -123,7 +124,6 @@ variable "lxcs" {
     down_delay       = optional(number, null)
     up_delay         = optional(number, null)
     unprivileged     = optional(bool, true)
-    ssh_public_keys  = optional(list(string), [])
     password         = optional(string, null)
     description      = optional(string, null)
     services         = optional(list(string), [])

@@ -14,7 +14,6 @@
     disk_size        = 4
     disk_datastore   = "local-ZFS"
     unprivileged     = true
-    ssh_public_keys  = []
     password         = null
     started          = true
     start_on_boot    = true

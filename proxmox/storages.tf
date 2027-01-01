@@ -10,11 +10,7 @@ resource "proxmox_storage_lvmthin" "local_lvm" {
     prevent_destroy = false
   }
 }
-import {
-  id = "local-lvm"
-  to = proxmox_storage_lvmthin.local_lvm
 
-}
 resource "proxmox_storage_zfspool" "local_zfs" {
   content        = ["images", "rootdir"]
   disable        = false

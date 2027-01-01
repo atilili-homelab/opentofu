@@ -67,7 +67,7 @@ locals {
     }
     pdm = {
       # TODO: Create a custom role for PDM with less privileges
-      comment = "Proxmox Datacenter Manager (read only)",
+      comment = "Proxmox Datacenter Manager (Administrator)",
       role    = "Administrator"
     }
   }
