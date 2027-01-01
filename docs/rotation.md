@@ -66,5 +66,5 @@ utilise.
 
 ## Les autres
 
-Homarr, Prometheus et PDM : token créé à la main pour l'instant, secret collé dans
+Prometheus et PDM : token créé à la main pour l'instant, secret collé dans
 l'outil. Leur passage dans `local.managed_tokens` est prévu.

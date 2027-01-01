@@ -30,6 +30,8 @@ illisibles.
 | `packer/proxmox-token`, `ansible/proxmox-token` (écrits ici) | Packer, Ansible, CI |
 | `services/lldap` (admin LLDAP, partagé avec la stack)        | local et CI         |
 | `services/pve` (client OIDC du realm `authelia`)             | local et CI         |
+| `services/openbao` (client OIDC d'OpenBao)                   | local               |
+| `identities/*` (personnes créées dans LLDAP)                 | local et CI         |
 
 En local, `.envrc` se connecte avec mon compte (mot de passe dans rbw). En CI,
 l'AppRole `opentofu-ci` a sa propre politique, qui ne peut pas lire `opentofu/ovh`.

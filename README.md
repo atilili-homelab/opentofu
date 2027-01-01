@@ -58,7 +58,6 @@ dynamique d'Ansible : aucun fichier n'est échangé entre les deux outils.
 - Réduire les droits de `opentofu@pve`, aujourd'hui `Administrator` sur `/`,
   pour tendre vers un modèle Zero Trust.
 - Ajouter une étape de déploiement (CD) après le merge.
-- Gérer en code un realm OIDC pour la connexion à Proxmox.
 - Sortir le mot de passe PBS du state, quand le provider bpg le permettra.
 - Étendre l'IaC à d'autres briques : Proxmox Backup Server, TrueNAS,
   Cloudflare, Forgejo, le réseau (UniFi, MikroTik).
@@ -68,8 +67,8 @@ dynamique d'Ansible : aucun fichier n'est échangé entre les deux outils.
 - `proxmox/` : le cluster (machines, stockages, HA, sauvegarde, accès, DNS)
 - `openbao/` : la configuration d'OpenBao (politiques, AppRoles, authentification)
 - `ovh/` : le VPS
-- `lldap/` : l'annuaire LLDAP (comptes de service et leurs groupes ; les
-  groupes sont lus, pas créés)
+- `lldap/` : l'annuaire LLDAP (personnes et leurs groupes, comptes de
+  service)
 - `modules/` : VM, LXC et enregistrements DNS
 
 ## Pour aller plus loin

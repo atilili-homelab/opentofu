@@ -33,10 +33,10 @@ les VM et tous les LXC.
 | `protection`      | Protection contre la suppression (`true` par défaut)               |
 | `backup`          | Sauvegarde quotidienne vers PBS (`false` par défaut)               |
 | `ha`              | État HA (`started`, `stopped`…) ; absent = pas de HA               |
-| `replicate`       | Réplication ZFS vers l'autre nœud ZFS                              |
+| `replicate`       | Réplication ZFS, sauf les disques `replicate = false`              |
 | `gpu_passthrough` | Passthrough de l'iGPU ; exclut la VM du rééquilibrage HA           |
 | `services`        | Un CNAME par nom (ex. `bao` → la machine)                          |
-| `tags`            | Groupes Ansible ; `traefik` + `ha` → anti-affinité `traefik-apart` |
+| `tags`            | Groupes Ansible ; `traefik` + `ha` → `target_node` préféré         |
 
 Une VM n'est sauvegardée que si `backup = true` sur la machine, et seuls ses
 disques `backup = true` sont inclus.
