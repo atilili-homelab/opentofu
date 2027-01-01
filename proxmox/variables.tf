@@ -101,6 +101,18 @@ variable "vms" {
     condition     = alltrue([for vm in values(var.vms) : vm.ha == null || contains(["started", "stopped", "ignored", "disabled"], vm.ha)])
     error_message = "La valeur de 'ha' doit être 'started', 'stopped', 'ignored', 'disabled' ou null."
   }
+  validation {
+    condition     = alltrue([for vm in values(var.vms) : vm.backup == anytrue([for d in values(vm.disks) : d.backup])])
+    error_message = "backup = true doit être posé sur la VM et sur au moins un de ses disques, ou nulle part : ${join(", ", [for name, vm in var.vms : name if vm.backup != anytrue([for d in values(vm.disks) : d.backup])])}."
+  }
+  validation {
+    condition     = alltrue([for vm in values(var.vms) : vm.ha == null || vm.replicate])
+    error_message = "Une VM avec 'ha' doit avoir replicate = true : ${join(", ", [for name, vm in var.vms : name if vm.ha != null && !vm.replicate])}."
+  }
+  validation {
+    condition     = alltrue([for vm in values(var.vms) : !vm.replicate || alltrue([for d in values(vm.disks) : !d.replicate || d.storage == "local-ZFS"])])
+    error_message = "Les disques répliqués d'une VM avec replicate = true doivent être sur local-ZFS : ${join(", ", [for name, vm in var.vms : name if vm.replicate && anytrue([for d in values(vm.disks) : d.replicate && d.storage != "local-ZFS"])])}."
+  }
 }
 
 variable "lxcs" {
@@ -153,5 +165,17 @@ variable "lxcs" {
       [for vm in values(var.vms) : vm.host_id],
     )) == 0
     error_message = "Une VM et un LXC partagent un host_id (même IP et même VMID)."
+  }
+  validation {
+    condition     = alltrue([for lxc in values(var.lxcs) : lxc.target_node != "mininode" || lxc.disk_datastore != "local-ZFS"])
+    error_message = "Le storage local-ZFS n'existe pas sur mininode : ${join(", ", [for name, lxc in var.lxcs : name if lxc.target_node == "mininode" && lxc.disk_datastore == "local-ZFS"])}."
+  }
+  validation {
+    condition     = alltrue([for lxc in values(var.lxcs) : lxc.ha == null || lxc.replicate])
+    error_message = "Un LXC avec 'ha' doit avoir replicate = true : ${join(", ", [for name, lxc in var.lxcs : name if lxc.ha != null && !lxc.replicate])}."
+  }
+  validation {
+    condition     = alltrue([for lxc in values(var.lxcs) : !lxc.replicate || lxc.disk_datastore == "local-ZFS"])
+    error_message = "Un LXC avec replicate = true doit être sur local-ZFS : ${join(", ", [for name, lxc in var.lxcs : name if lxc.replicate && lxc.disk_datastore != "local-ZFS"])}."
   }
 }

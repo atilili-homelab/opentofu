@@ -41,6 +41,13 @@ les VM et tous les LXC.
 Une VM n'est sauvegardée que si `backup = true` sur la machine, et seuls ses
 disques `backup = true` sont inclus.
 
+Le plan refuse :
+
+- `backup = true` sur une VM sans disque inclus, ou l'inverse ;
+- `ha` sans `replicate` ;
+- `replicate` avec un disque répliqué hors de `local-ZFS` ;
+- `local-ZFS` sur mininode.
+
 ## Le cluster en code
 
 `cluster.tf` (CRS, mapping GPU) · `storages.tf` · `backup.tf` · `ha.tf` ·
