@@ -79,16 +79,16 @@ data "vault_generic_secret" "pbs" {
 }
 
 resource "proxmox_storage_pbs" "nas_backup" {
-  content     = ["backup"]
-  datastore   = "storenas"
-  disable     = false
-  fingerprint = "22:42:e2:51:0a:64:70:bf:30:3b:20:67:08:1a:69:fa:3e:46:1a:e4:5f:34:2d:fa:ed:b0:e3:3c:47:e5:61:6b"
-  id          = "nas-backup"
-  namespace   = "Macopla"
-  nodes       = []
-  password    = data.vault_generic_secret.pbs.data["password"]
-  server      = "10.86.30.110"
-  username    = "backup-agent@pbs"
+  content   = ["backup"]
+  datastore = "storenas"
+  disable   = false
+  id        = "nas-backup"
+  namespace = "Macopla"
+  nodes     = []
+  password  = data.vault_generic_secret.pbs.data["password"]
+  # Must be a name in the PBS certificate: an IP address fails TLS validation
+  server   = "architect.macopla.com"
+  username = "backup-agent@pbs"
 
   lifecycle {
     prevent_destroy = true
